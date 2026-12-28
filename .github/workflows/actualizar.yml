@@ -1,0 +1,75 @@
+name: Actualizar el monitor
+
+# Miercoles (ya salio monitorLATINO) y sabado (ya salio la semana de Spotify), 10:46 UTC.
+on:
+  schedule:
+    - cron: '46 10 * * 3,6'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+
+      # Para cambiar la app basta con subir un paquete.zip a la raiz del repositorio.
+      - name: Instalar paquete.zip, si lo hay
+        run: |
+          git config user.name "monitor"
+          git config user.email "monitor@users.noreply.github.com"
+          if [ -f paquete.zip ]; then
+            unzip -qo paquete.zip
+            rm paquete.zip
+            git add -A
+            git commit -qm "Instala paquete.zip"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+
+      - name: Traer datos nuevos y controlarlos
+        id: datos
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          TICKETMASTER_KEY: ${{ secrets.TICKETMASTER_KEY }}
+        run: python3 recolector/recolector.py --red sitio/data
+
+      - name: Guardar los datos nuevos
+        if: steps.datos.outcome == 'success'
+        run: |
+          git add sitio/data
+          git diff --cached --quiet || git commit -m "Datos al $(date -u +%F)"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+
+      - name: Si algo fallo, volver a los datos anteriores
+        if: steps.datos.outcome == 'failure'
+        run: git checkout -- sitio/data
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: sitio
+      - name: Publicar
+        id: publicar
+        uses: actions/deploy-pages@v4
+
+      # Deja la corrida en rojo para que GitHub avise por correo al dueno del repositorio.
+      - name: Avisar si no se actualizo
+        if: steps.datos.outcome == 'failure'
+        run: |
+          echo "::error::Los datos no se actualizaron. El sitio sigue mostrando los anteriores. Revisa el paso 'Traer datos nuevos y controlarlos'."
+          exit 1
