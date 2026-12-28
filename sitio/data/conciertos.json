@@ -1,0 +1,301 @@
+{
+"act": "2026-12-28",
+"revisados": [
+[
+"Mon Laferte",
+"2026-12-28"
+],
+[
+"Cris MJ",
+"2026-12-28"
+],
+[
+"Young Cister",
+"2026-12-28"
+],
+[
+"Los Bunkers",
+"2026-12-28"
+],
+[
+"Kidd Voodoo",
+"2026-12-28"
+],
+[
+"Myriam Hernández",
+"2026-12-28"
+],
+[
+"Inti-Illimani",
+"2026-12-28"
+],
+[
+"Ana Tijoux",
+"2026-12-28"
+],
+[
+"Américo",
+"2026-12-28"
+],
+[
+"Chico Trujillo",
+"2026-12-28"
+],
+[
+"Paloma Mami",
+"2026-12-28"
+],
+[
+"Polimá Westcoast",
+"2026-12-28"
+],
+[
+"Katteyes",
+"2026-12-28"
+],
+[
+"FloyyMenor",
+"2026-12-28"
+]
+],
+"conciertos": [
+{
+"artista": "Mon Laferte",
+"k": "Q2836528",
+"fecha": "2027-01-13",
+"ciudad": "Madrid",
+"pais": "ES",
+"recinto": "Movistar Arena",
+"fuentes": [
+"Songkick",
+"Concert Archives"
+],
+"url": "https://www.songkick.com/concerts/43303350-mon-laferte-at-movistar-arena"
+},
+{
+"artista": "Mon Laferte",
+"k": "Q2836528",
+"fecha": "2027-01-16",
+"ciudad": "París",
+"pais": "FR",
+"recinto": "Salle Pleyel",
+"fuentes": [
+"Songkick",
+"Live Nation"
+],
+"url": "https://www.songkick.com/concerts/43496240-mon-laferte-at-salle-pleyel"
+},
+{
+"artista": "Mon Laferte",
+"k": "Q2836528",
+"fecha": "2027-01-18",
+"ciudad": "Bruselas",
+"pais": "BE",
+"recinto": "Cirque Royal",
+"fuentes": [
+"Songkick",
+"EventWorld"
+],
+"url": "https://www.songkick.com/concerts/43495523-mon-laferte-at-cirque-royal"
+},
+{
+"artista": "Mon Laferte",
+"k": "Q2836528",
+"fecha": "2027-01-21",
+"ciudad": "Estocolmo",
+"pais": "SE",
+"recinto": "Göta Lejon",
+"fuentes": [
+"Songkick",
+"Live Nation"
+],
+"url": "https://www.songkick.com/concerts/43495253-mon-laferte-at-gota-lejon"
+},
+{
+"artista": "Mon Laferte",
+"k": "Q2836528",
+"fecha": "2027-01-24",
+"ciudad": "Berlín",
+"pais": "DE",
+"recinto": "Uber Eats Music Hall",
+"fuentes": [
+"Songkick",
+"AXS"
+],
+"url": "https://www.songkick.com/concerts/43496467-mon-laferte-at-uber-eats-music-hall"
+},
+{
+"artista": "Mon Laferte",
+"k": "Q2836528",
+"fecha": "2027-01-27",
+"ciudad": "Londres",
+"pais": "GB",
+"recinto": "Barbican Centre",
+"fuentes": [
+"Songkick"
+],
+"url": "https://www.songkick.com/concerts/43495372-mon-laferte-at-barbican-centre"
+},
+{
+"artista": "Francisca Valenzuela",
+"k": "Q4383494",
+"fecha": "2027-03-12",
+"ciudad": "Buenos Aires",
+"pais": "AR",
+"recinto": "Lollapalooza Argentina, Hipódromo de San Isidro (12 al 14 mar, día por confirmar)",
+"fuentes": [
+"Grupo Animal"
+],
+"url": "https://grupoanimal.mx/entretenimiento/de-travis-scott-a-charli-xcx-lollapalooza-2027-anuncia-su-cartel-para-argentina-chile-y-brasil"
+},
+{
+"artista": "Princesa Alba",
+"k": "Q64692767",
+"fecha": "2027-03-12",
+"ciudad": "Buenos Aires",
+"pais": "AR",
+"recinto": "Lollapalooza Argentina, Hipódromo de San Isidro (12 al 14 mar, día por confirmar)",
+"fuentes": [
+"Grupo Animal"
+],
+"url": "https://grupoanimal.mx/entretenimiento/de-travis-scott-a-charli-xcx-lollapalooza-2027-anuncia-su-cartel-para-argentina-chile-y-brasil"
+},
+{
+"artista": "Myriam Hernández",
+"k": "Q5421538",
+"fecha": "2027-05-15",
+"ciudad": "Santo Domingo",
+"pais": "DO",
+"recinto": "Teatro La Fiesta, Hotel Jaragua",
+"fuentes": [
+"Concertful"
+],
+"url": "https://concertful.com/tour/myriam-hernandez/"
+},
+{
+"artista": "Myriam Hernández",
+"k": "Q5421538",
+"fecha": "2027-05-20",
+"ciudad": "Tampa",
+"pais": "US",
+"recinto": "Straz Center, Carol Morsani Hall",
+"fuentes": [
+"SeatGeek",
+"Concertful"
+],
+"url": "https://seatgeek.com/myriam-hernandez-tickets"
+},
+{
+"artista": "Mon Laferte",
+"k": "Q2836528",
+"fecha": "2027-05-22",
+"ciudad": "Ciudad de México",
+"pais": "MX",
+"recinto": "Estadio GNP Seguros",
+"fuentes": [
+"Songkick"
+],
+"url": "https://www.songkick.com/concerts/43540464-mon-laferte-at-estadio-gnp-seguros"
+},
+{
+"artista": "Myriam Hernández",
+"k": "Q5421538",
+"fecha": "2027-05-28",
+"ciudad": "Houston",
+"pais": "US",
+"recinto": "Arena Theatre",
+"fuentes": [
+"Ticketmaster",
+"SeatGeek"
+],
+"url": "https://www.ticketmaster.com/myriam-hernandez-tickets/artist/1192237"
+},
+{
+"artista": "Mon Laferte",
+"k": "Q2836528",
+"fecha": "2027-05-29",
+"ciudad": "Zapopan",
+"pais": "MX",
+"recinto": "Coliseo GNP Seguros",
+"fuentes": [
+"Songkick"
+],
+"url": "https://www.songkick.com/concerts/43540460-mon-laferte-at-coliseo-gnp-seguros"
+},
+{
+"artista": "Myriam Hernández",
+"k": "Q5421538",
+"fecha": "2027-05-29",
+"ciudad": "San Antonio",
+"pais": "US",
+"recinto": "Majestic Theatre",
+"fuentes": [
+"SeatGeek",
+"Concertful"
+],
+"url": "https://seatgeek.com/myriam-hernandez-tickets"
+},
+{
+"artista": "Ana Tijoux",
+"k": "Q954372",
+"fecha": "2027-06-05",
+"ciudad": "Auckland",
+"pais": "NZ",
+"recinto": "Por anunciar",
+"fuentes": [
+"Shazam"
+],
+"url": "https://www.shazam.com/event/ddaf0da2-524a-4560-97ce-95638d809f39"
+},
+{
+"artista": "Ana Tijoux",
+"k": "Q954372",
+"fecha": "2027-06-10",
+"ciudad": "Sídney",
+"pais": "AU",
+"recinto": "Paddo RSL, Paddington",
+"fuentes": [
+"Shazam"
+],
+"url": "https://www.shazam.com/event/ddaf0da2-524a-4560-97ce-95638d809f39"
+},
+{
+"artista": "Ana Tijoux",
+"k": "Q954372",
+"fecha": "2027-06-11",
+"ciudad": "Brisbane",
+"pais": "AU",
+"recinto": "Por anunciar",
+"fuentes": [
+"Humanitix"
+],
+"url": "https://events.humanitix.com/ana-tijoux-brisbane"
+},
+{
+"artista": "Ana Tijoux",
+"k": "Q954372",
+"fecha": "2027-06-12",
+"ciudad": "Melbourne",
+"pais": "AU",
+"recinto": "Por anunciar",
+"fuentes": [
+"Humanitix"
+],
+"url": "https://events.humanitix.com/ana-tijoux-brisbane"
+},
+{
+"artista": "Chico Trujillo",
+"k": "Q1072239",
+"fecha": "2027-07-03",
+"ciudad": "Stuttgart",
+"pais": "DE",
+"recinto": "Jazzopen Stuttgart",
+"fuentes": [
+"F-Cat Productions",
+"Eventworld"
+],
+"url": "https://f-cat.de/en/artist/chico-trujillo"
+}
+],
+"modo": "manual"
+}

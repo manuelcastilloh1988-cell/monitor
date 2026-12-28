@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Monitor de música chilena</title>
+<meta name="description" content="Presencia de la música chilena fuera de Chile, semana a semana.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f2730">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="#resumen"><b>SCD</b><span>Monitor de música chilena</span></a>
+  <nav id="nav" aria-label="Secciones">
+    <a href="#resumen">Resumen</a><a href="#evolucion">Evolución</a><a href="#artistas">Artistas</a><a href="#paises">Países</a><a href="#conciertos">Conciertos</a><a href="#avisos">Avisos<i id="nAvisos" hidden></i></a><a href="#datos">Datos<i id="nDatos" hidden></i></a>
+  </nav>
+  <div class="acc">
+    <button id="btnBuscar" class="b claro" title="Buscar artista, canción o país">Buscar</button>
+    <button id="btnExportar" class="b claro">Exportar</button>
+  </div>
+</header>
+
+<p id="viejo" class="viejo" role="status" hidden></p>
+<main id="vistas">
+  <section id="v-resumen" class="vista">
+    <div class="hero"><div class="ancho hero-g">
+      <div class="hero-t">
+        <h1 id="titular">Cargando la presencia de la música chilena…</h1>
+        <p id="bajada"></p>
+        <dl id="cifras"></dl>
+      </div>
+      <figure class="hero-m">
+        <div id="mapa"></div>
+        <figcaption>
+          <div class="sem">
+            <button id="semAnt" class="b claro ico" aria-label="Semana anterior">‹</button>
+            <button id="semPlay" class="b claro">Ver evolución</button>
+            <input id="semana" type="range" aria-label="Semana">
+            <button id="semSig" class="b claro ico" aria-label="Semana siguiente">›</button>
+            <output id="semTxt"></output>
+          </div>
+          <div class="esc" id="escala"></div>
+        </figcaption>
+      </figure>
+    </div></div>
+    <div class="ancho cuerpo">
+      <div class="dos anchoizq">
+        <section><h2 id="hCanc">Qué suena y dónde</h2><div id="canciones"></div></section>
+        <section><div class="cab"><h2>Lo que hay que gestionar</h2><a href="#avisos">Ver todos</a></div><div id="avisosTop"></div></section>
+      </div>
+      <section><h2 id="hAnual"></h2><p class="nota" id="pAnual"></p><div id="lineaAnual" class="graf"></div></section>
+      <section><div class="cab"><h2>En la radio de otros países</h2></div><div id="radioTop"></div></section>
+    </div>
+  </section>
+
+  <section id="v-evolucion" class="vista" hidden><div class="ancho cuerpo">
+    <h1>Evolución</h1>
+    <div class="filtros"><label>País<select id="ePais"></select></label><label>Artista<select id="eArt"></select></label><button id="eLimpiar" class="b">Quitar filtros</button></div>
+    <section><h2 id="hCal"></h2><p class="nota">Cada celda es el promedio semanal de presencias del mes. Toca una celda para compararla.</p><div id="calor" class="scroll"></div></section>
+    <section><h2>Comparar dos períodos</h2>
+      <div class="filtros"><label>Comparar por<select id="cModo"><option value="7">Mes</option><option value="4">Año</option></select></label><label>Período A<select id="cA"></select></label><label>Período B<select id="cB"></select></label></div>
+      <p id="cFrase" class="frase"></p><div id="cTabla"></div>
+      <div class="dos"><div><h3>Cambio por país</h3><div id="cPais"></div></div><div><h3>Cambio por artista</h3><div id="cArt"></div></div></div>
+    </section>
+  </div></section>
+
+  <section id="v-artistas" class="vista" hidden><div class="ancho cuerpo"><h1>Artistas</h1><div class="filtros"><label class="crece">Buscar<input id="aBusca" type="search" placeholder="Nombre del artista"></label><label>Ordenar por<select id="aOrden"><option value="ahora">Presencia esta semana</option><option value="ano">Presencia este año</option><option value="total">Presencia histórica</option><option value="pico">Mejor posición</option></select></label></div><div id="aLista"></div></div></section>
+  <section id="v-paises" class="vista" hidden><div class="ancho cuerpo"><h1>Países</h1><p class="nota">Marca con la estrella los mercados prioritarios: sus avisos aparecen primero.</p><div id="pLista"></div></div></section>
+
+  <section id="v-conciertos" class="vista" hidden><div class="ancho cuerpo"><h1 id="hConc">Conciertos</h1><p class="nota" id="pConc"></p>
+    <div id="cLista"></div>
+    <details class="caja"><summary>Agregar un concierto a mano</summary><form id="fConc" class="filtros"><label class="crece">Artista<input id="cnArt" required list="dlArt"></label><label>Fecha<input id="cnFecha" type="date" required></label><label class="crece">Ciudad<input id="cnCiudad" required></label><label>País<select id="cnPais" required></select></label><label class="crece">Recinto<input id="cnRec"></label><label class="crece">Enlace de la fuente<input id="cnUrl" type="url" placeholder="https://"></label><button class="b rojo">Agregar</button></form><datalist id="dlArt"></datalist></details>
+  </div></section>
+
+  <section id="v-avisos" class="vista" hidden><div class="ancho cuerpo"><h1>Avisos para SCD</h1><p class="nota">Cada aviso dice qué pasó, por qué importa y a quién escribir. La sociedad indicada es una referencia: confirma el convenio vigente antes de notificar.</p><div class="tabs" id="avTabs"></div><div id="avLista"></div></div></section>
+
+  <section id="v-datos" class="vista" hidden><div class="ancho cuerpo"><h1>Datos y fuentes</h1>
+    <section><h2>De dónde sale cada cosa</h2><div id="fuentes"></div></section>
+    <section id="secRev"><h2 id="hRev"></h2><p class="nota">Estos casos no se suman a ninguna cifra hasta que alguien decida. La decisión se aplica al instante a toda la historia.</p><div id="revision"></div></section>
+    <section><h2>Cargar BMAT y otros rankings</h2>
+      <div class="dos"><div><div class="suelta" id="suelta" tabindex="0" role="button" aria-label="Cargar archivos"><b>Suelta aquí los archivos</b><span>PDF de BMAT (Top 20 por país), o Excel y CSV de Soundcharts, Billboard o PROMUSICAE</span><input id="archivos" type="file" multiple accept=".pdf,.csv,.xlsx,.json" hidden></div><div id="cargaLog" aria-live="polite"></div></div>
+      <div id="inventario"></div></div>
+      <details class="caja"><summary>Pegar una lista copiada de una web (Billboard, PROMUSICAE)</summary><form id="fPega"><div class="filtros"><label class="crece">Ranking<input id="pgFuente" placeholder="Billboard Hot Latin Songs" required></label><label>País<select id="pgPais" required></select></label><label>Semana<input id="pgSemana" type="date" required></label></div><label>Una canción por línea: posición, tema, artista<textarea id="pgTexto" rows="6" placeholder="1; Título; Artista&#10;2; Título; Artista"></textarea></label><button class="b rojo">Cargar lista</button></form></details>
+    </section>
+    <section><h2>Respaldo</h2><p class="nota">Tus decisiones, avisos y cargas quedan guardados en este navegador y no salen de tu computador. Descarga un respaldo si vas a cambiar de equipo o a borrar los datos del navegador.</p><div class="filtros"><button class="b" id="btnResp">Descargar respaldo</button><button class="b" id="btnRest">Restaurar respaldo</button></div></section>
+    <section><h2>Cómo se calcula</h2><div id="metodo"></div></section>
+  </div></section>
+</main>
+
+<dialog id="ficha" class="panel" aria-label="Ficha"><button class="b ico cierra" data-cierra aria-label="Cerrar">✕</button><div id="fichaC"></div></dialog>
+<dialog id="buscador" class="modal" aria-label="Buscar"><input id="bTxt" type="search" placeholder="Artista, canción o país" autocomplete="off"><div id="bRes"></div></dialog>
+<dialog id="exportar" class="modal" aria-label="Exportar"><button class="b ico cierra" data-cierra aria-label="Cerrar">✕</button><h2>Exportar</h2><button class="op" id="exXlsx"><b>Excel completo</b><span>Panel con gráficos, semana actual, historia, artistas, países, radio, conciertos, avisos y método</span></button><button class="op" id="exPng"><b>Imagen del resumen</b><span>PNG de la semana que estás viendo, para correo o presentación</span></button><button class="op" id="exCsv"><b>Historia en CSV</b><span>Todas las posiciones desde 2016, para Power BI o análisis</span></button><p id="exMsg" class="nota" role="status"></p></dialog>
+<div id="tip" role="tooltip"></div><div id="toast" role="status"></div>
+<footer class="ancho pie">Fuentes: Spotify semanal vía Kworb, monitorLATINO, BMAT Radio Charts, Wikidata y los sitios citados en cada concierto. Uso interno.</footer>
+<script src="js/motor.js"></script><script src="js/graficos.js"></script><script src="js/cargar.js"></script><script src="js/exportar.js"></script><script src="js/app.js"></script>
+</body></html>
