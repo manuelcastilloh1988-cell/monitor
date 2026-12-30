@@ -1,6 +1,17 @@
 {
  "corridas": [
   {
+   "f": "2026-12-30",
+   "spotify": "2026/12/24",
+   "radio": "2026-12-20",
+   "canciones": 219,
+   "puntos": 22622,
+   "artistas": 1498,
+   "avisos": [
+    "3 posiciones sobre el 200 descartadas (la fuente las trae fuera del Top 200)"
+   ]
+  },
+  {
    "f": "2026-12-28",
    "spotify": "2026/12/24",
    "radio": "2026-12-20",
